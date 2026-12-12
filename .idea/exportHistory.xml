@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExportHistory">
+    <option name="exports">
+      <list>
+        <ExportEntry>
+          <option name="fileCount" value="42" />
+          <option name="filePaths">
+            <list>
+              <option value=".gitignore" />
+              <option value=".idea/.gitignore" />
+              <option value=".idea/dataSources.xml" />
+              <option value=".idea/encodings.xml" />
+              <option value=".idea/misc.xml" />
+              <option value=".idea/sqldialects.xml" />
+              <option value=".idea/vcs.xml" />
+              <option value="README.md" />
+              <option value="core/pom.xml" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/domain/Book.java" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/domain/Comment.java" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/domain/Page.java" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/domain/PageRequest.java" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/port/CatalogRepositoryPort.java" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/port/CommentRepositoryPort.java" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/service/CatalogService.java" />
+              <option value="core/src/main/java/sumdu/edu/ua/core/service/CommentService.java" />
+              <option value="persistence/pom.xml" />
+              <option value="persistence/src/main/java/sumdu/edu/ua/persistence/jdbc/Db.java" />
+              <option value="persistence/src/main/java/sumdu/edu/ua/persistence/jdbc/DbInit.java" />
+              <option value="persistence/src/main/java/sumdu/edu/ua/persistence/jdbc/JdbcBookRepository.java" />
+              <option value="persistence/src/main/java/sumdu/edu/ua/persistence/jdbc/JdbcCommentRepository.java" />
+              <option value="persistence/src/main/resources/schema.sql" />
+              <option value="pom.xml" />
+              <option value="web/pom.xml" />
+              <option value="web/src/main/java/sumdu/edu/ua/web/AppInit.java" />
+              <option value="web/src/main/java/sumdu/edu/ua/web/config/LanguageConfig.java" />
+              <option value="web/src/main/java/sumdu/edu/ua/web/controller/BookController.java" />
+              <option value="web/src/main/java/sumdu/edu/ua/web/controller/CommentController.java" />
+              <option value="web/src/main/java/sumdu/edu/ua/web/controller/dto/BookRequest.java" />
+              <option value="web/src/main/java/sumdu/edu/ua/web/controller/dto/CommentRequest.java" />
+              <option value="web/src/main/resources/application.properties" />
+              <option value="web/src/main/resources/logback.xml" />
+              <option value="web/src/main/resources/messages.properties" />
+              <option value="web/src/main/resources/messages_en.properties" />
+              <option value="web/src/main/resources/messages_fr.properties" />
+              <option value="web/src/main/resources/templates/book-add.html" />
+              <option value="web/src/main/resources/templates/book-comments.html" />
+              <option value="web/src/main/resources/templates/books.html" />
+              <option value="web/src/main/resources/templates/fragments/header.html" />
+              <option value="web/src/test/java/sumdu/edu/ua/arch/ControllerLocationTest.java" />
+              <option value="web/src/test/java/sumdu/edu/ua/arch/WebArchitectureTest.java" />
+            </list>
+          </option>
+          <option name="sizeBytes" value="45768" />
+          <option name="summary" value="42 files, 44,7 KB, ~12 470 tokens" />
+          <option name="timestamp" value="1797063998298" />
+          <option name="tokens" value="12470" />
+        </ExportEntry>
+      </list>
+    </option>
+  </component>
+</project>

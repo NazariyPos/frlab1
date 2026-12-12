@@ -37,3 +37,6 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Local secrets (SMTP credentials)
+web/src/main/resources/application.properties

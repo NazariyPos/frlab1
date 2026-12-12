@@ -9,11 +9,11 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 public class WebArchitectureTest {
 
     @Test
-    void servletsShouldNotDependOnPersistence() {
+    void controllersShouldNotDependOnPersistence() {
         JavaClasses imported = new ClassFileImporter().importPackages("sumdu.edu.ua");
 
         noClasses()
-                .that().haveSimpleNameEndingWith("Servlet")
+                .that().haveSimpleNameEndingWith("Controller") // <-- було "Servlet"
                 .should().dependOnClassesThat()
                 .resideInAPackage("..persistence..")
                 .check(imported);
