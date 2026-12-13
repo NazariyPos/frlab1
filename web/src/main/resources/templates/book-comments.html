@@ -11,22 +11,35 @@
 
 <ul th:if="${!#lists.isEmpty(comments)}">
     <li th:each="c : ${comments}">
-        <b th:text="${c.author}"></b>: <span th:text="${c.text}"></span>
+        <b th:text="${c.user != null ? c.user.username : '—'}"></b>:
+        <span th:text="${c.text}"></span>
         <i>(<span th:text="${c.createdAt}"></span>)</i>
-        <!-- Форма видалення -->
+
         <form th:action="@{/comments/delete}" method="post" style="display:inline">
             <input type="hidden" name="bookId" th:value="${book.id}">
             <input type="hidden" name="commentId" th:value="${c.id}">
             <button type="submit">Видалити</button>
         </form>
+
+        <a th:if="${c.user != null}"
+           th:href="@{/users/{id}/comments(id=${c.user.id})}"
+           th:text="'Коментарі ' + ${c.user.username}"></a>
     </li>
 </ul>
 
 <h3>Додати коментар</h3>
 <form th:action="@{/comments}" method="post">
     <input type="hidden" name="bookId" th:value="${book.id}">
-    Автор: <input type="text" name="author"><br>
-    Текст: <textarea name="text"></textarea><br>
+    <label>Автор:
+        <select name="userId" required>
+            <option th:each="u : ${users}"
+                    th:value="${u.id}"
+                    th:text="${u.username}"></option>
+        </select>
+    </label><br>
+    <label>Текст:
+        <textarea name="text" required></textarea>
+    </label><br>
     <button type="submit">Додати</button>
 </form>
 

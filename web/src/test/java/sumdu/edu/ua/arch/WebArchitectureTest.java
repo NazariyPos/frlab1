@@ -24,8 +24,11 @@ public class WebArchitectureTest {
         JavaClasses imported = new ClassFileImporter().importPackages("sumdu.edu.ua");
 
         noClasses()
-                .that().resideInAPackage("..core..")
-                .should().dependOnClassesThat().resideInAnyPackage("..web..", "..persistence..")
+                .that().resideInAPackage("sumdu.edu.ua.core..")
+                .should().dependOnClassesThat()
+                .resideInAnyPackage(
+                        "sumdu.edu.ua.web..",
+                        "sumdu.edu.ua.persistence..")
                 .check(imported);
     }
 }

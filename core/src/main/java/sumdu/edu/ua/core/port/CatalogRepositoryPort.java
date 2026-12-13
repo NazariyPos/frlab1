@@ -4,8 +4,11 @@ import sumdu.edu.ua.core.domain.Book;
 import sumdu.edu.ua.core.domain.Page;
 import sumdu.edu.ua.core.domain.PageRequest;
 
+import java.util.Optional;
+
 public interface CatalogRepositoryPort {
     Page<Book> search(String query, PageRequest request);
-    Book findById(long id);
-    Book add(String title, String author, int pubYear);
+    Optional<Book> findById(Long id);
+    Book save(Book book);
+    void delete(Book book);
 }

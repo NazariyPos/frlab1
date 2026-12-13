@@ -4,12 +4,13 @@ import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.domain.Page;
 import sumdu.edu.ua.core.domain.PageRequest;
 
-import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
 
 public interface CommentRepositoryPort {
-    void add(long bookId, String author, String text);
-    Page<Comment> list(long bookId, String author, Instant since, PageRequest request);
-    void delete(long bookId, long commentId);
-    /** потрібен сервісу, щоб перевірити правило 24 годин */
-    Comment findById(long bookId, long commentId);
+    Comment save(Comment c);
+    Optional<Comment> findById(Long id);
+    Page<Comment> list(long bookId, PageRequest request);
+    List<Comment> findByUserId(Long userId);
+    void delete(Comment c);
 }

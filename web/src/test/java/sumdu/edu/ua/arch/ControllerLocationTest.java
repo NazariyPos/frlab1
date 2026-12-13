@@ -13,8 +13,8 @@ public class ControllerLocationTest {
         JavaClasses imported = new ClassFileImporter().importPackages("sumdu.edu.ua");
 
         classes()
-                .that().haveSimpleNameEndingWith("Controller") // <-- було "Servlet"
-                .should().resideInAPackage("..web..")
+                .that().haveSimpleNameEndingWith("Controller")
+                .should().resideInAPackage("sumdu.edu.ua.web..")
                 .check(imported);
     }
 }

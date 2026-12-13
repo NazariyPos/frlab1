@@ -40,3 +40,6 @@ build/
 
 # Local secrets (SMTP credentials)
 web/src/main/resources/application.properties
+
+# H2 database files
+data/
