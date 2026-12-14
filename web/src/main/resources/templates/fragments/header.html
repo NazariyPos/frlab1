@@ -1,4 +1,5 @@
-<div th:fragment="header" xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="header" xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
     <meta charset="UTF-8">
     <title>MPF</title>
 
@@ -7,6 +8,18 @@
         <a th:href="@{/books(lang='uk')}">UA</a> |
         <a th:href="@{/books(lang='en')}">EN</a> |
         <a th:href="@{/books(lang='fr')}">FR</a>
+
+        <span sec:authorize="isAuthenticated()">
+            | Привіт, <b sec:authentication="name"></b>
+            (<span sec:authentication="authorities"></span>)
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit">Вийти</button>
+            </form>
+        </span>
+        <span sec:authorize="!isAuthenticated()">
+            | <a th:href="@{/login}">Увійти</a>
+            | <a th:href="@{/register}">Реєстрація</a>
+        </span>
     </nav>
 
     <hr>

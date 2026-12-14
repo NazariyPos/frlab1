@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head th:replace="~{fragments/header :: header}"></head>
 <body>
 
@@ -17,7 +17,7 @@
     </li>
 </ul>
 
-<p>
+<p sec:authorize="hasRole('ADMIN')">
     <a th:href="@{/books/new}" th:text="#{label.addBook}">Додати книгу</a>
 </p>
 

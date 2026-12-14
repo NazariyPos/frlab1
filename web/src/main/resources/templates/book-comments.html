@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head th:replace="~{fragments/header :: header}"></head>
 <body>
 
@@ -15,7 +15,8 @@
         <span th:text="${c.text}"></span>
         <i>(<span th:text="${c.createdAt}"></span>)</i>
 
-        <form th:action="@{/comments/delete}" method="post" style="display:inline">
+        <form th:action="@{/comments/delete}" method="post" style="display:inline"
+              sec:authorize="hasRole('ADMIN')">
             <input type="hidden" name="bookId" th:value="${book.id}">
             <input type="hidden" name="commentId" th:value="${c.id}">
             <button type="submit">Видалити</button>
