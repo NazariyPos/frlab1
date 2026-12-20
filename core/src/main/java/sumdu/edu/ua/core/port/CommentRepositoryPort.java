@@ -12,5 +12,5 @@ public interface CommentRepositoryPort {
     Optional<Comment> findById(Long id);
     Page<Comment> list(long bookId, PageRequest request);
     List<Comment> findByUserId(Long userId);
-    void delete(Comment c);
+    void delete(long bookId, long commentId);
 }

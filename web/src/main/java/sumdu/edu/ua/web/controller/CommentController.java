@@ -7,6 +7,8 @@ import sumdu.edu.ua.core.domain.PageRequest;
 import sumdu.edu.ua.core.service.CatalogService;
 import sumdu.edu.ua.core.service.CommentService;
 import sumdu.edu.ua.core.service.UserService;
+import org.springframework.format.annotation.DateTimeFormat;
+import java.time.Instant;
 
 @Controller
 @RequestMapping("/comments")
@@ -46,8 +48,11 @@ public class CommentController {
 
     @PostMapping("/delete")
     public String delete(@RequestParam long bookId,
-                         @RequestParam long commentId) {
-        commentService.delete(bookId, commentId);
+                         @RequestParam long commentId,
+                         @RequestParam
+                         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+                         Instant createdAt) {
+        commentService.delete(bookId, commentId, createdAt);
         return "redirect:/comments?bookId=" + bookId;
     }
 }

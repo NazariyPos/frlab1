@@ -40,5 +40,11 @@ public class JpaCommentRepositoryAdapter implements CommentRepositoryPort {
     }
 
     @Override
-    public void delete(Comment c) { repo.delete(c); }
+    public void delete(long bookId, long commentId) {
+        repo.findById(commentId).ifPresent(c -> {
+            if (c.getBook() != null && c.getBook().getId().equals(bookId)) {
+                repo.delete(c);
+            }
+        });
+    }
 }

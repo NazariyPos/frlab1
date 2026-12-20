@@ -19,6 +19,7 @@
               sec:authorize="hasRole('ADMIN')">
             <input type="hidden" name="bookId" th:value="${book.id}">
             <input type="hidden" name="commentId" th:value="${c.id}">
+            <input type="hidden" name="createdAt" th:value="${c.createdAt}">
             <button type="submit">Видалити</button>
         </form>
 
