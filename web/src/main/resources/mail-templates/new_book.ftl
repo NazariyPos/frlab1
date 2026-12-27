@@ -16,7 +16,7 @@
 
 <p><b>Дата додавання:</b> ${added?string("yyyy-MM-dd HH:mm")}</p>
 
-<a href="http://localhost:8080/comments?bookId=${id?if_exists}"
+<a href="${baseUrl}/comments?bookId=${id?c}"
    style="background:#4CAF50; color:white; padding:10px 18px;
           text-decoration:none; border-radius:5px; display:inline-block; margin-top:8px;">
     Переглянути книгу

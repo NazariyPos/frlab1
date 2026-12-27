@@ -21,7 +21,13 @@ public class MailService {
     private final JavaMailSender mailSender;
     private final EmailTemplateProcessor templateProcessor;
 
-    @Value("${app.mail.admin}")
+    @Value("${spring.mail.host:}")
+    private String mailHost;
+
+    @Value("${app.base-url}")
+    private String baseUrl;
+
+    @Value("${app.mail.admin:}")
     private String adminEmail;
 
     @Value("${app.mail.from:noreply@bookapp.local}")
@@ -34,8 +40,13 @@ public class MailService {
     }
 
     public void sendNewBookEmail(Book book) {
+        if (mailHost.isBlank() || adminEmail.isBlank()) {
+            log.info("Email is not configured, notification about book {} skipped", book.getId());
+            return;
+        }
         Map<String, Object> model = new HashMap<>();
         model.put("id", book.getId());
+        model.put("baseUrl", baseUrl);
         model.put("title", book.getTitle());
         model.put("author", book.getAuthor());
         model.put("year", book.getPubYear());
