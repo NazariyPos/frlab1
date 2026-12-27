@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import sumdu.edu.ua.core.exceptions.BookNotFoundException;
+import sumdu.edu.ua.core.exceptions.CommentAccessDeniedException;
+import sumdu.edu.ua.core.exceptions.CommentNotFoundException;
 import sumdu.edu.ua.core.exceptions.CommentTooOldException;
 import sumdu.edu.ua.core.exceptions.InvalidCommentDeleteException;
 
@@ -41,5 +43,28 @@ public class GlobalApiExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
                 .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(CommentNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleCommentNotFound(CommentNotFoundException ex) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(CommentAccessDeniedException.class)
+    public ResponseEntity<Map<String, String>> handleCommentAccess(CommentAccessDeniedException ex) {
+        log.info("Comment access denied: {}", ex.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> handleIllegalArgument(IllegalArgumentException ex) {
+        log.info("Invalid request: {}", ex.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("error", String.valueOf(ex.getMessage())));
     }
 }

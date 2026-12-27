@@ -15,6 +15,17 @@
         <span th:text="${c.text}"></span>
         <i>(<span th:text="${c.createdAt}"></span>)</i>
 
+        <details th:if="${(c.user != null and c.user.username == currentUser) or #authorization.expression('hasRole(''ADMIN'')')}"
+                 style="display:inline-block">
+            <summary>Редагувати</summary>
+            <form th:action="@{/comments/edit}" method="post">
+                <input type="hidden" name="bookId" th:value="${book.id}">
+                <input type="hidden" name="commentId" th:value="${c.id}">
+                <textarea name="text" maxlength="1000" required th:text="${c.text}"></textarea>
+                <button type="submit">Зберегти</button>
+            </form>
+        </details>
+
         <form th:action="@{/comments/delete}" method="post" style="display:inline"
               sec:authorize="hasRole('ADMIN')">
             <input type="hidden" name="bookId" th:value="${book.id}">
@@ -32,15 +43,8 @@
 <h3>Додати коментар</h3>
 <form th:action="@{/comments}" method="post">
     <input type="hidden" name="bookId" th:value="${book.id}">
-    <label>Автор:
-        <select name="userId" required>
-            <option th:each="u : ${users}"
-                    th:value="${u.id}"
-                    th:text="${u.username}"></option>
-        </select>
-    </label><br>
     <label>Текст:
-        <textarea name="text" required></textarea>
+        <textarea name="text" maxlength="1000" required></textarea>
     </label><br>
     <button type="submit">Додати</button>
 </form>

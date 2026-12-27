@@ -40,6 +40,8 @@ public class LanguageConfig implements WebMvcConfigurer {
         ResourceBundleMessageSource s = new ResourceBundleMessageSource();
         s.setBasenames("messages");
         s.setDefaultEncoding("UTF-8");
+        // без перекладу для мови — messages.properties (uk), а не локаль ОС контейнера
+        s.setFallbackToSystemLocale(false);
         return s;
     }
 }

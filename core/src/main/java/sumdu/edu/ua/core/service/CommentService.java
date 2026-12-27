@@ -8,6 +8,9 @@ import sumdu.edu.ua.core.domain.Comment;
 import sumdu.edu.ua.core.domain.Page;
 import sumdu.edu.ua.core.domain.PageRequest;
 import sumdu.edu.ua.core.domain.User;
+import sumdu.edu.ua.core.exceptions.BookNotFoundException;
+import sumdu.edu.ua.core.exceptions.CommentAccessDeniedException;
+import sumdu.edu.ua.core.exceptions.CommentNotFoundException;
 import sumdu.edu.ua.core.exceptions.CommentTooOldException;
 import sumdu.edu.ua.core.exceptions.InvalidCommentDeleteException;
 import sumdu.edu.ua.core.port.CatalogRepositoryPort;
@@ -21,6 +24,7 @@ import java.util.List;
 public class CommentService {
 
     private static final Logger log = LoggerFactory.getLogger(CommentService.class);
+    private static final int MAX_TEXT_LENGTH = 1000;
 
     private final CommentRepositoryPort repo;
     private final CatalogRepositoryPort bookRepo;
@@ -39,20 +43,47 @@ public class CommentService {
     }
 
     @Transactional
-    public void add(long bookId, long userId, String text) {
-        if (text == null || text.isBlank()) throw new IllegalArgumentException("text required");
+    public void add(long bookId, String username, String text) {
+        String validText = requireText(text);
 
         Book book = bookRepo.findById(bookId)
-                .orElseThrow(() -> new IllegalArgumentException("book not found"));
-        User user = userRepo.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("user not found"));
+                .orElseThrow(() -> new BookNotFoundException("Книгу з id=" + bookId + " не знайдено"));
+        User user = userRepo.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("Користувача не знайдено"));
 
         Comment c = new Comment();
         c.setBook(book);
         c.setUser(user);
-        c.setText(text.trim());
+        c.setText(validText);
         c.setCreatedAt(Instant.now());
         repo.save(c);
+    }
+
+    /** Редагувати коментар може його автор або адміністратор. */
+    @Transactional
+    public void update(long bookId, long commentId, String username, boolean admin, String text) {
+        String validText = requireText(text);
+
+        Comment c = repo.findById(commentId)
+                .filter(found -> found.getBook().getId() == bookId)
+                .orElseThrow(() -> new CommentNotFoundException("Коментар не знайдено"));
+        boolean owner = c.getUser() != null && c.getUser().getUsername().equals(username);
+        if (!owner && !admin) {
+            throw new CommentAccessDeniedException("Можна редагувати лише власні коментарі");
+        }
+        c.setText(validText);
+        repo.save(c);
+    }
+
+    private static String requireText(String text) {
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException("Текст коментаря не може бути порожнім");
+        }
+        if (text.trim().length() > MAX_TEXT_LENGTH) {
+            throw new IllegalArgumentException(
+                    "Максимальна довжина коментаря — " + MAX_TEXT_LENGTH + " символів");
+        }
+        return text.trim();
     }
 
     @Transactional(readOnly = true)

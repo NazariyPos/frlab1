@@ -20,7 +20,8 @@ public class JpaBookRepositoryAdapter implements CatalogRepositoryPort {
     @Override
     public Page<Book> search(String query, PageRequest request) {
         var pageable = org.springframework.data.domain.PageRequest.of(
-                request.getPage(), request.getSize());
+                request.getPage(), request.getSize(),
+                org.springframework.data.domain.Sort.by("id"));
 
         org.springframework.data.domain.Page<Book> page = repo.findAll(pageable);
 

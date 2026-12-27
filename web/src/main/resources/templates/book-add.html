@@ -5,6 +5,8 @@
 
 <h1 th:text="#{title.addBook}">Add book</h1>
 
+<p th:if="${error}" style="color:red" th:text="${error}"></p>
+
 <form th:action="@{/books}" th:object="${bookForm}" method="post">
     <label>
         <span th:text="#{label.title}">Title</span>:

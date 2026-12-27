@@ -14,6 +14,12 @@
             <span th:text="${book.author}"></span>
             (<span th:text="${book.pubYear}"></span>)
         </a>
+        <span sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/books/{id}/edit(id=${book.id})}" th:text="#{label.edit}">Редагувати</a>
+            <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" style="display:inline">
+                <button type="submit" th:text="#{label.delete}">Видалити</button>
+            </form>
+        </span>
     </li>
 </ul>
 

@@ -27,7 +27,12 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**").permitAll()
                 .requestMatchers("/login", "/register").permitAll()
-                .requestMatchers("/h2-console/**").permitAll()
+                // health-check для Render і сторінка помилок — без входу
+                .requestMatchers("/actuator/health/**", "/actuator/info", "/error").permitAll()
+                // решта метрик — лише ADMIN
+                .requestMatchers("/actuator/**").hasRole("ADMIN")
+                // форми керування книгами мають стояти ДО загального правила GET /books/**
+                .requestMatchers("/books/new", "/books/*/edit").hasRole("ADMIN")
 
                 // API — будь-який авторизований
                 .requestMatchers("/api/**").hasAnyRole("USER", "ADMIN")
@@ -36,7 +41,6 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/books/**", "/comments/**").hasAnyRole("USER", "ADMIN")
 
                 // зміна книг (створення/видалення) — лише ADMIN
-                .requestMatchers("/books/new").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, "/books/**").hasRole("ADMIN")
 
                 // видалення коментарів — лише ADMIN
@@ -69,8 +73,6 @@ public class SecurityConfig {
                         new AntPathRequestMatcher("/api/**"))
         );
 
-        http.headers(h -> h.frameOptions(f -> f.sameOrigin()));
-        http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
 
         return http.build();
     }
