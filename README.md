@@ -1,17 +1,27 @@
-**JDK**:19
+# MPF Labs — каталог книг
 
-**Maven**:3.x
+Багатомодульний Spring Boot-застосунок (Java 17, Maven): `core` (домен і сервіси),
+`persistence` (JPA, Flyway), `web` (MVC, Security, REST, Actuator).
 
-**Jetty**:11.0.15
+## Збірка і тести
 
-**DB URL**: jdbc:h2:file:./data/guest;AUTO_SERVER=TRUE
+    mvn clean test
+    mvn clean package -pl web -am
+    java -jar web/target/web-1.0.0-SNAPSHOT.jar
 
-**Endpoints**:
+За замовчуванням потрібна PostgreSQL `localhost:5432/mpf_labs` (`mpf_user` / `mpf_pass`).
 
-**1. GET/** - main page.
+## Змінні середовища
 
-**2. GET/ comments** - Retrieve all comments (JSON)
+| Змінна | Призначення |
+|---|---|
+| `SPRING_DATASOURCE_URL` | `jdbc:postgresql://HOST:5432/DATABASE` |
+| `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | доступ до БД |
+| `APP_BASE_URL` | публічна адреса застосунку |
+| `APP_ADMIN_PASSWORD` | пароль облікового запису `admin` |
+| `PORT` | порт (Render задає сам) |
+| `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD`, `APP_MAIL_ADMIN`, `APP_MAIL_FROM` | SMTP, необов'язково |
 
-**3. POST/ comments** - Add a new comment
+## Розгортання
 
-**Parameters**: author (max. 64 characters), text (max. 1000 characters)
+Push у `predeploy` → GitHub Actions (тести, JAR) → гілка `deploy` → Render (Docker).

@@ -1,0 +1,7 @@
+**/target/
+.git/
+.idea/
+.github/
+data/
+web/data/
+.env
